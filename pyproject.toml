@@ -1,3 +1,54 @@
 [build-system]
-requires = ['setuptools>=42', 'aiosqlite>=0.20.0']
-build-backend = 'setuptools.build_meta'
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyrosequel"
+dynamic = ["version"]
+description = "Typed async models and queries for SQLite. No dependencies."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "geckwwo" }]
+requires-python = ">=3.12"
+dependencies = []
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Database",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/geckwwo/pyrosequel"
+Issues = "https://github.com/geckwwo/pyrosequel/issues"
+Changelog = "https://github.com/geckwwo/pyrosequel/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pyright", "ruff"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pyrosequel._meta.VERSION" }
+
+[tool.setuptools.package-data]
+pyrosequel = ["py.typed"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+reportUnnecessaryTypeIgnoreComment = "error"
+executionEnvironments = [{ root = "src" }, { root = "tests", extraPaths = ["src"] }]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
