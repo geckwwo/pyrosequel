@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+dist/
+build/
+src/pyrosequel.egg-info/
+uv.lock
